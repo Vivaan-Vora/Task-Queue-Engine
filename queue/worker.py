@@ -7,7 +7,7 @@ from config import MAX_RETRIES
 from db.models import JobModel
 from db.session import get_session
 from queue.broker import Broker
-from queue.retry import calculate_next_retry_at, sleep_for_backoff
+from queue.retry import calculate_next_retry_at
 from tasks.sample_tasks import TASK_REGISTRY
 
 logger = logging.getLogger(__name__)
@@ -50,7 +50,7 @@ def run_worker(worker_id: int) -> None:
                     continue
 
                 if job.next_retry_at and job.next_retry_at > _utcnow():
-                    broker.enqueue(job_id)
+                    logger.info("Job %s awaiting retry schedule, skipping", job_id)
                     continue
 
                 job.status = "running"
@@ -119,8 +119,6 @@ def _mark_failed(
             MAX_RETRIES,
             job.next_retry_at,
         )
-        sleep_for_backoff(attempt)
-        broker.enqueue(str(job.id))
     else:
         job.status = "dead"
         job.next_retry_at = None

@@ -5,6 +5,7 @@ import sys
 
 from config import WORKER_COUNT
 from db.session import init_db
+from queue.retry_scheduler import run_retry_scheduler
 from queue.worker import run_worker
 
 logging.basicConfig(
@@ -19,6 +20,14 @@ def main() -> None:
     logger.info("Starting %d worker processes", WORKER_COUNT)
 
     processes: list[multiprocessing.Process] = []
+
+    scheduler = multiprocessing.Process(
+        target=run_retry_scheduler, name="retry-scheduler"
+    )
+    scheduler.start()
+    processes.append(scheduler)
+    logger.info("Spawned retry-scheduler (pid=%d)", scheduler.pid)
+
     for i in range(WORKER_COUNT):
         proc = multiprocessing.Process(target=run_worker, args=(i,), name=f"worker-{i}")
         proc.start()
