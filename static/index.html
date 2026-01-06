@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solum — Distributed Task Queue</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="/assets/logo.png" alt="Solum Logo" />
+          <div class="brand-text">
+            <h1>Solum</h1>
+            <p>Task Queue Engine</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="enqueue">Enqueue Job</button>
+          <button class="nav-item" data-view="jobs">All Jobs</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="page-header">
+          <h2 id="page-title">Operations Dashboard</h2>
+          <p id="page-description">
+            Monitor distributed workers, track job lifecycle states, and enqueue
+            background tasks through the Solum control plane.
+          </p>
+        </header>
+
+        <section id="dashboard-view">
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Pending</div>
+              <div class="stat-value" id="stat-pending">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Running</div>
+              <div class="stat-value" id="stat-running">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Success</div>
+              <div class="stat-value" id="stat-success">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Dead Letter</div>
+              <div class="stat-value" id="stat-dead">0</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Recent Jobs</h3>
+              <button class="btn btn-secondary" id="refresh-btn">Refresh</button>
+            </div>
+            <div class="panel-body table-wrap" id="recent-jobs-table"></div>
+          </div>
+        </section>
+
+        <section id="enqueue-view" hidden>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Enqueue New Job</h3>
+            </div>
+            <div class="panel-body">
+              <form id="enqueue-form" class="form-grid">
+                <div class="field">
+                  <label for="task-select">Task</label>
+                  <select id="task-select" required>
+                    <option value="send_email">Send Email</option>
+                    <option value="resize_image">Resize Image</option>
+                    <option value="generate_report">Generate Report</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="payload-input">Payload (JSON)</label>
+                  <textarea id="payload-input" placeholder='{"to": "user@example.com"}'></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enqueue Job</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="jobs-view" hidden>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Job Registry</h3>
+              <div class="filter-row" id="status-filters">
+                <button class="filter-chip active" data-status="">All</button>
+                <button class="filter-chip" data-status="pending">Pending</button>
+                <button class="filter-chip" data-status="running">Running</button>
+                <button class="filter-chip" data-status="success">Success</button>
+                <button class="filter-chip" data-status="dead">Dead</button>
+                <button class="filter-chip" data-status="cancelled">Cancelled</button>
+              </div>
+            </div>
+            <div class="panel-body table-wrap" id="all-jobs-table"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="/js/app.js"></script>
+  </body>
+</html>
