@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 from config import MAX_RETRIES
 from db.models import JobModel
 from db.session import get_session
-from queue.broker import Broker
-from queue.retry import calculate_next_retry_at
+from job_queue.broker import Broker
+from job_queue.retry import calculate_next_retry_at
 from tasks.sample_tasks import TASK_REGISTRY
 
 logger = logging.getLogger(__name__)

@@ -7,8 +7,8 @@ from sqlalchemy import select
 
 from db.models import JobModel
 from db.session import get_session
-from queue.broker import Broker
-from queue.job import Job
+from job_queue.broker import Broker
+from job_queue.job import Job
 
 router = APIRouter()
 

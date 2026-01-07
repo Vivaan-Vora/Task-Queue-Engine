@@ -7,7 +7,7 @@ from sqlalchemy import select
 from config import RETRY_SCHEDULER_INTERVAL
 from db.models import JobModel
 from db.session import get_session
-from queue.broker import Broker
+from job_queue.broker import Broker
 
 logger = logging.getLogger(__name__)
 

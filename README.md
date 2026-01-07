@@ -157,7 +157,7 @@ pending → cancelled (via DELETE endpoint)
 ## Project Structure
 
 ```
-├── queue/
+├── job_queue/
 │   ├── broker.py           # Redis enqueue/dequeue
 │   ├── worker.py           # Worker process loop
 │   ├── retry_scheduler.py  # Decoupled retry scheduling

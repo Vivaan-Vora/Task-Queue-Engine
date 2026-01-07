@@ -5,8 +5,8 @@ import sys
 
 from config import WORKER_COUNT
 from db.session import init_db
-from queue.retry_scheduler import run_retry_scheduler
-from queue.worker import run_worker
+from job_queue.retry_scheduler import run_retry_scheduler
+from job_queue.worker import run_worker
 
 logging.basicConfig(
     level=logging.INFO,
